@@ -2,21 +2,25 @@ package gbcorp.c133.apexnova.pro.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Brand Colors — Dark Corporate Palette
-val NavyPrimary = Color(0xFF1E3A5F)
-val GoldAccent = Color(0xFFD4AF37)
-val DarkNavyBg = Color(0xFF0A0E27)
-val DarkSurface = Color(0xFF141B3D)
+// Brand Colors — ApexNova Tech Palette
+val NavyPrimary = Color(0xFF0B7A80)
+val GoldAccent = Color(0xFF1ECAD0)
+val DarkNavyBg = Color(0xFF0A1628)
+val DarkSurface = Color(0xFF102040)
+val TealContainer = Color(0xFF0D3D45)
+val OnTealContainer = Color(0xFFB8EBF0)
 val TextWhite = Color(0xFFFFFFFF)
-val TextLight = Color(0xFFE8E8E8)
-val TextMuted = Color(0xFFA8A8A8)
-val NavyDivider = Color(0xFF2A3560)
+val TextLight = Color(0xFFDDE4EE)
+val TextMuted = Color(0xFF8A9BB8)
+val NavyDivider = Color(0xFF1A3050)
 
 // Light Theme Variants
-val NavyPrimaryLight = Color(0xFF2A5A8F)
-val GoldAccentLight = Color(0xFFBF9B30)
-val LightBg = Color(0xFFF0F2F5)
+val NavyPrimaryLight = Color(0xFF0A8590)
+val GoldAccentLight = Color(0xFF006B72)
+val LightBg = Color(0xFFEEF4F7)
 val LightSurfaceColor = Color(0xFFFFFFFF)
-val TextDark = Color(0xFF1C1B1F)
-val TextMutedLight = Color(0xFF6B6B6B)
-val DividerLight = Color(0xFFD0D5E0)
+val LightTealContainer = Color(0xFFB8EBF0)
+val OnLightTealContainer = Color(0xFF002529)
+val TextDark = Color(0xFF0D1B2A)
+val TextMutedLight = Color(0xFF4E6882)
+val DividerLight = Color(0xFFBCD0DE)

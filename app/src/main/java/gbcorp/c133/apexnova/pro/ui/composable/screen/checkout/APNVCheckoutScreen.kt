@@ -36,8 +36,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import gbcorp.c133.apexnova.pro.R
 import gbcorp.c133.apexnova.pro.data.entity.APNVBookingEntity
 import gbcorp.c133.apexnova.pro.ui.state.APNVDataUiState
-import gbcorp.c133.apexnova.pro.ui.theme.DarkNavyBg
-import gbcorp.c133.apexnova.pro.ui.theme.GoldAccent
 import gbcorp.c133.apexnova.pro.ui.viewmodel.APNVCheckoutViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -105,14 +103,14 @@ private fun CheckoutContent(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
             ) {
-                Column(modifier = Modifier.padding(16.dp)) {
+                Column(modifier = Modifier.padding(20.dp)) {
                     Text(
                         text = stringResource(R.string.checkout_service_summary),
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.ExtraBold,
                         fontSize = 18.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -121,6 +119,7 @@ private fun CheckoutContent(
                         text = stringResource(R.string.checkout_description),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 14.sp,
+                        lineHeight = 21.sp,
                     )
                 }
             }
@@ -169,19 +168,21 @@ private fun CheckoutContent(
                 onClick = onPlaceBookingButtonClick,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
+                    .height(54.dp),
                 enabled = isButtonEnabled,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(50),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = GoldAccent,
-                    disabledContainerColor = GoldAccent.copy(alpha = 0.4f),
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    disabledContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.38f),
                 ),
             ) {
                 Text(
                     text = stringResource(R.string.button_confirm_booking_text),
-                    color = if (isButtonEnabled) DarkNavyBg else DarkNavyBg.copy(alpha = 0.6f),
+                    color = if (isButtonEnabled) MaterialTheme.colorScheme.onPrimary
+                    else MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.6f),
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
+                    letterSpacing = 0.5.sp,
                 )
             }
         }
@@ -214,6 +215,7 @@ fun CheckoutTextField(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         singleLine = true,
+        shape = RoundedCornerShape(16.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedTextColor = MaterialTheme.colorScheme.onSurface,
             unfocusedTextColor = MaterialTheme.colorScheme.onSurface,

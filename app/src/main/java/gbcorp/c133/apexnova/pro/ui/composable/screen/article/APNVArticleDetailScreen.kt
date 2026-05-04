@@ -1,6 +1,5 @@
 package gbcorp.c133.apexnova.pro.ui.composable.screen.article
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -9,19 +8,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import gbcorp.c133.apexnova.pro.R
+import coil3.compose.AsyncImage
 import gbcorp.c133.apexnova.pro.ui.composable.screen.home.ArticleData
-import gbcorp.c133.apexnova.pro.ui.theme.GoldAccent
 
 data class FullArticle(
     val id: Int,
@@ -34,90 +33,83 @@ val fullArticles = listOf(
         id = 1,
         data = ArticleData(
             id = 1,
-            title = "The Future of Enterprise Cloud Computing in 2026",
-            subtitle = "Trends, multi-cloud strategies, and what enterprises need to prepare for",
-            imageRes = R.drawable.img_article_cloud,
+            title = "AI-Powered Infrastructure: The 2026 Playbook",
+            subtitle = "How intelligent systems are redefining enterprise operations and uptime",
+            imageUrl = "https://images.unsplash.com/photo-1677442135468-3dc00b3f2f20?w=800",
         ),
-        content = """Cloud computing continues to evolve at a rapid pace, reshaping how enterprises build, deploy, and manage their technology infrastructure.
+        content = """Artificial intelligence has crossed the threshold from experimental curiosity to mission-critical infrastructure component. In 2026, enterprises that haven't embedded AI into their operational stack are already falling behind.
 
-Multi-cloud strategies have become the norm for enterprise organizations seeking to avoid vendor lock-in while maximizing performance and cost efficiency. In 2026, we're seeing a significant shift toward edge computing integration with cloud platforms.
+The shift is most visible in infrastructure management. Predictive maintenance powered by machine learning now anticipates hardware failures days in advance, eliminating the reactive firefighting that once dominated IT operations. Self-healing networks automatically reroute traffic around degraded nodes without human intervention.
 
-Key trends shaping enterprise cloud computing:
+Key developments reshaping enterprise infrastructure:
 
-Hybrid Cloud Maturity — Organizations are moving beyond simple hybrid deployments to sophisticated orchestration across on-premises, public, and private cloud environments. The boundaries between these environments are becoming increasingly seamless.
+Autonomous Capacity Planning — AI models analyse historical usage patterns, seasonal demand spikes, and planned business events to provision resources proactively. Overprovisioning waste has dropped by an average of 34% for enterprises that have adopted these systems.
 
-AI-Optimized Infrastructure — Cloud providers are introducing specialized hardware and services designed specifically for AI and machine learning workloads. GPU clusters, TPU access, and pre-trained model hosting are now standard offerings.
+Intelligent Incident Correlation — When multiple alerts fire simultaneously, AI correlates signals across monitoring systems to identify root causes in seconds rather than hours. Mean time to resolution has compressed dramatically across adopters.
 
-Sustainability-Driven Architecture — Green computing initiatives are influencing cloud architecture decisions, with companies prioritizing energy-efficient data centers and carbon-neutral operations. Cloud providers are competing on sustainability metrics.
+Conversational Operations — Natural language interfaces let engineers query infrastructure state, trigger runbooks, and review change logs without context-switching between a dozen dashboards. This cognitive load reduction is proving as valuable as the automation itself.
 
-Enhanced Security Posture — Zero-trust architectures are becoming standard in cloud deployments, with automated compliance monitoring and threat detection integrated at every layer of the stack.
+Security-as-Code — AI continuously analyses infrastructure configurations against compliance policies, flagging drift before it becomes a vulnerability. Static security reviews are giving way to continuous posture management.
 
-Cost Optimization — FinOps practices have matured, giving organizations better visibility and control over their cloud spending through automated resource management and intelligent scaling.
+Energy Intelligence — Data centre power consumption is now optimised in real time by AI workload schedulers that balance performance against carbon footprint targets, satisfying both SLAs and sustainability commitments.
 
-As enterprises navigate this evolving landscape, partnering with experienced IT consultants becomes essential for developing strategies that align technology investments with business objectives. The complexity of modern cloud environments demands expertise that spans multiple platforms, security frameworks, and compliance requirements.""",
+The organisations winning this transition share a common trait: they treat AI infrastructure investment as a platform, not a project. They build internal capability, invest in data quality, and instrument everything. Those who approach it as a one-time implementation find the benefits plateau quickly.""",
     ),
     FullArticle(
         id = 2,
         data = ArticleData(
             id = 2,
-            title = "Zero Trust Security: A Practical Implementation Guide",
-            subtitle = "Cybersecurity best practices for modern enterprises",
-            imageRes = R.drawable.img_article_security,
+            title = "DevSecOps in Practice: Embedding Security from Day One",
+            subtitle = "Integrating security controls into every phase of your development lifecycle",
+            imageUrl = "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800",
         ),
-        content = """The traditional castle-and-moat security model is no longer sufficient in today's distributed work environment. Zero Trust represents a fundamental shift in how organizations approach cybersecurity.
+        content = """The security perimeter is dead. Organisations that still treat security as a final checkpoint before deployment are running a model that was obsolete years ago. DevSecOps isn't a tool — it's a cultural and structural transformation.
 
-Zero Trust is not a single technology but a comprehensive security framework built on the principle of "never trust, always verify." Every access request is fully authenticated, authorized, and encrypted before granting access.
+The fundamental premise: security belongs to every engineer, not just the security team. Every commit, every pull request, every infrastructure change is a security event. The DevSecOps model makes this visible and actionable.
 
-Core principles of Zero Trust implementation:
+Building a mature DevSecOps pipeline:
 
-Identity Verification — Implement strong multi-factor authentication (MFA) for all users, regardless of their location or network. Biometric authentication and hardware tokens provide the strongest protection against credential theft.
+Shift-Left Testing — Static application security testing (SAST) runs on every commit, surfacing vulnerabilities before they reach a review queue. Developers receive findings in the same interface where they write code, collapsing the feedback loop from weeks to minutes.
 
-Least Privilege Access — Grant users the minimum level of access required to perform their tasks. Regularly review and adjust permissions to prevent privilege creep that accumulates over time.
+Software Composition Analysis — Open source libraries represent the fastest-growing attack surface in enterprise software. Automated SCA tools catalogue every dependency and flag components with known CVEs, licence violations, or unusual maintenance patterns.
 
-Micro-Segmentation — Divide your network into small, isolated segments to limit lateral movement in case of a breach. Each segment should have its own access controls and monitoring.
+Infrastructure as Code Security — Terraform, Ansible, and Kubernetes manifests are code — and they carry the same risks. Policy-as-code frameworks like Open Policy Agent enforce security guardrails before infrastructure is provisioned, not after.
 
-Continuous Monitoring — Deploy real-time monitoring and analytics to detect anomalous behavior. Use AI-powered tools to identify potential threats before they escalate into full-scale incidents.
+Runtime Protection — RASP and eBPF-based monitoring instruments running applications to detect and block attacks in real time without modifying source code. Production becomes observable at a level previously reserved for test environments.
 
-Device Trust — Ensure all devices accessing corporate resources meet security requirements. Implement endpoint detection and response (EDR) solutions to maintain visibility across all endpoints.
+Secrets Management — Hard-coded credentials remain among the most common root causes of data breaches. Automated secret scanning in pipelines, combined with vault-based injection at runtime, eliminates this entire class of vulnerability.
 
-Implementation roadmap for organizations:
+Metrics that matter: deployment frequency, change failure rate, mean time to recovery, and — critically — mean time to detect and contain security incidents. High-performing DevSecOps organisations show improvement across all five simultaneously.
 
-1. Assess your current security posture and identify gaps
-2. Define your protect surface — critical data, assets, applications, services
-3. Map transaction flows to understand how data moves through your organization
-4. Build a Zero Trust architecture around your protect surface
-5. Create Zero Trust policies and automate enforcement
-6. Monitor, maintain, and iterate continuously
-
-Orion Tec Consult provides comprehensive Zero Trust assessments and implementation services tailored to your organization's specific security needs and compliance requirements.""",
+The investment case is straightforward. The average cost of a data breach continues to climb. The cost of embedding security into the pipeline is a fraction of a single incident.""",
     ),
     FullArticle(
         id = 3,
         data = ArticleData(
             id = 3,
-            title = "How AI is Reshaping IT Consulting",
-            subtitle = "AI-driven automation insights and their impact on business",
-            imageRes = R.drawable.img_article_ai,
+            title = "The Edge Computing Revolution",
+            subtitle = "Processing closer to data sources is transforming enterprise performance",
+            imageUrl = "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=800",
         ),
-        content = """Artificial intelligence is fundamentally transforming the IT consulting industry, creating new paradigms for how consultancies deliver value to their clients.
+        content = """For two decades, the cloud promised that centralised computing would solve every problem. And for many workloads, it has. But a new category of requirements — real-time processing, bandwidth constraints, data sovereignty, and ultra-low latency — is driving compute back towards the data source.
 
-The integration of AI into consulting practices is creating unprecedented opportunities for efficiency, insight, and value creation. Forward-thinking consultancies are leveraging AI to deliver faster, more accurate, and more comprehensive services.
+Edge computing isn't a retreat from cloud. It's an extension of it. The most sophisticated enterprise architectures today distribute intelligence across a continuum: from sensors and devices at the far edge, through regional edge nodes, to centralised cloud for analytics and model training.
 
-Key areas where AI is making an impact:
+Where edge computing is creating decisive competitive advantage:
 
-Automated Code Review and Analysis — AI tools can now analyze codebases in minutes, identifying security vulnerabilities, performance bottlenecks, and architectural improvements that would take human consultants days to discover manually.
+Manufacturing and Quality Control — Computer vision models running on edge hardware can inspect products at line speed and reject defects in milliseconds. Sending images to a central cloud for inference introduces latency that breaks the production flow.
 
-Predictive Infrastructure Management — Machine learning algorithms can predict system failures, capacity needs, and performance issues before they impact business operations, enabling proactive rather than reactive management strategies.
+Connected Vehicle Fleets — Decisions that affect vehicle safety cannot tolerate the round-trip latency to a cloud data centre. Edge inference handles local decisions; telemetry flows upstream for fleet analytics.
 
-Intelligent Process Automation — Beyond simple RPA, AI-driven automation can handle complex decision-making processes, reducing manual intervention while maintaining accuracy and regulatory compliance.
+Retail and Hospitality — Personalisation engines at the edge deliver contextual experiences without transmitting sensitive customer behaviour data off-premises. Privacy compliance becomes architecturally simpler.
 
-Data-Driven Strategy — AI analytics tools provide deeper insights into business data, enabling consultants to offer more precise and actionable strategic recommendations backed by quantitative analysis.
+Energy and Utilities — Smart grid management requires real-time responses to grid imbalances. Edge compute at substations enables autonomous load balancing that would be impossible through centralised systems.
 
-Enhanced Customer Experience — AI-powered chatbots, recommendation engines, and personalization tools are helping businesses deliver superior customer experiences that drive retention and growth.
+Healthcare — Medical imaging analysis and patient monitoring systems increasingly demand on-premises processing both for performance and for compliance with data residency regulations.
 
-The future of IT consulting lies in the synergy between human expertise and AI capabilities. While AI excels at data processing, pattern recognition, and repetitive tasks, human consultants bring strategic thinking, creativity, and relationship management that AI cannot replicate.
+The engineering challenges are real: edge devices are constrained, heterogeneous, and physically distributed. Managing hundreds or thousands of edge nodes requires new approaches to deployment, updates, and observability.
 
-At Orion Tec Consult, we embrace AI as a powerful tool that amplifies our consultants' capabilities, enabling us to deliver more value to our clients in less time. Our approach combines cutting-edge AI tools with decades of industry expertise to provide solutions that are both innovative and practical.""",
+The organisations that navigate these challenges successfully will own the performance advantage in their industries for the next decade.""",
     ),
 )
 
@@ -146,45 +138,50 @@ private fun ArticleDetailContent(
         contentPadding = PaddingValues(bottom = 24.dp),
     ) {
         item {
-            Image(
-                painter = painterResource(id = article.data.imageRes),
+            AsyncImage(
+                model = article.data.imageUrl,
                 contentDescription = article.data.title,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(220.dp),
+                    .height(240.dp)
+                    .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)),
                 contentScale = ContentScale.Crop,
             )
         }
 
         item {
-            Column(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier.padding(20.dp)) {
                 Text(
                     text = article.data.title,
                     style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
                     text = article.data.subtitle,
-                    color = GoldAccent,
+                    color = MaterialTheme.colorScheme.primary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
+                    lineHeight = 21.sp,
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outline,
+                    thickness = 0.5.dp,
+                )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
                 Text(
                     text = article.content,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 15.sp,
-                    lineHeight = 24.sp,
+                    lineHeight = 25.sp,
                 )
             }
         }

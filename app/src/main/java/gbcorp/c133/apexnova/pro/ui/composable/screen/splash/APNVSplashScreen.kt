@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,9 +34,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import gbcorp.c133.apexnova.pro.R
-import gbcorp.c133.apexnova.pro.ui.theme.DarkNavyBg
-import gbcorp.c133.apexnova.pro.ui.theme.GoldAccent
-import gbcorp.c133.apexnova.pro.ui.theme.NavyPrimary
 import gbcorp.c133.apexnova.pro.ui.viewmodel.APNVSplashVM
 import org.koin.androidx.compose.koinViewModel
 
@@ -72,20 +70,20 @@ fun SplashScreenContent(
     modifier: Modifier = Modifier,
 ) {
     val alpha = remember { Animatable(0f) }
-    val scale = remember { Animatable(0.6f) }
+    val scale = remember { Animatable(0.5f) }
 
     LaunchedEffect(Unit) {
         launch {
             alpha.animateTo(
                 targetValue = 1f,
-                animationSpec = tween(durationMillis = 1500),
+                animationSpec = tween(durationMillis = 1200),
             )
         }
         launch {
             scale.animateTo(
                 targetValue = 1f,
                 animationSpec = tween(
-                    durationMillis = 1500,
+                    durationMillis = 1200,
                     easing = FastOutSlowInEasing,
                 ),
             )
@@ -97,7 +95,10 @@ fun SplashScreenContent(
             .fillMaxSize()
             .background(
                 brush = Brush.verticalGradient(
-                    colors = listOf(DarkNavyBg, NavyPrimary),
+                    colors = listOf(
+                        MaterialTheme.colorScheme.background,
+                        MaterialTheme.colorScheme.primaryContainer,
+                    ),
                 ),
             ),
         contentAlignment = Alignment.Center,
@@ -105,24 +106,39 @@ fun SplashScreenContent(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.icon),
-                contentDescription = stringResource(R.string.app_name),
+            Box(
                 modifier = Modifier
-                    .size(128.dp)
+                    .size(140.dp)
                     .graphicsLayer {
                         this.alpha = alpha.value
                         scaleX = scale.value
                         scaleY = scale.value
                     }
-                    .clip(RoundedCornerShape(24.dp)),
-            )
-            Spacer(modifier = Modifier.height(24.dp))
+                    .clip(RoundedCornerShape(32.dp))
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.icon_app),
+                    contentDescription = stringResource(R.string.app_name),
+                    modifier = Modifier.size(104.dp),
+                )
+            }
+            Spacer(modifier = Modifier.height(28.dp))
             Text(
                 text = stringResource(R.string.app_name),
-                color = GoldAccent,
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                fontSize = 30.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 1.sp,
+                modifier = Modifier.graphicsLayer { this.alpha = alpha.value },
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "Technology Consulting",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp,
+                letterSpacing = 2.sp,
                 modifier = Modifier.graphicsLayer { this.alpha = alpha.value },
             )
         }

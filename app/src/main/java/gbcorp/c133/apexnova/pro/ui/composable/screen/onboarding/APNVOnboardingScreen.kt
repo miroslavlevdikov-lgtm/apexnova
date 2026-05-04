@@ -2,7 +2,6 @@ package gbcorp.c133.apexnova.pro.ui.composable.screen.onboarding
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,13 +12,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.Image
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -38,12 +39,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import gbcorp.c133.apexnova.pro.R
-import gbcorp.c133.apexnova.pro.ui.theme.DarkNavyBg
-import gbcorp.c133.apexnova.pro.ui.theme.GoldAccent
-import gbcorp.c133.apexnova.pro.ui.theme.NavyPrimary
-import gbcorp.c133.apexnova.pro.ui.theme.TextLight
-import gbcorp.c133.apexnova.pro.ui.theme.TextMuted
-import gbcorp.c133.apexnova.pro.ui.theme.TextWhite
 import gbcorp.c133.apexnova.pro.ui.viewmodel.APNVOnboardingVM
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
@@ -51,14 +46,14 @@ import org.koin.androidx.compose.koinViewModel
 data class OnboardingContent(
     @field:StringRes val titleRes: Int,
     @field:StringRes val descriptionRes: Int,
-    @field:DrawableRes val imageRes: Int
+    @field:DrawableRes val imageRes: Int,
 )
 
 private val onboardingPagesContent = listOf(
     OnboardingContent(
         titleRes = R.string.page_1_title,
         descriptionRes = R.string.page_1_description,
-        imageRes = R.drawable.img_server_room,
+        imageRes = R.drawable.img_strategy,
     ),
     OnboardingContent(
         titleRes = R.string.page_2_title,
@@ -69,6 +64,11 @@ private val onboardingPagesContent = listOf(
         titleRes = R.string.page_3_title,
         descriptionRes = R.string.page_3_description,
         imageRes = R.drawable.img_cloud,
+    ),
+    OnboardingContent(
+        titleRes = R.string.page_4_title,
+        descriptionRes = R.string.page_4_description,
+        imageRes = R.drawable.img_analytics,
     ),
 )
 
@@ -103,7 +103,7 @@ private fun OnboardingScreenContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(DarkNavyBg),
+            .background(MaterialTheme.colorScheme.background),
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             HorizontalPager(
@@ -116,39 +116,47 @@ private fun OnboardingScreenContent(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 48.dp),
+                    .padding(horizontal = 24.dp, vertical = 40.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     repeat(onboardingPagesContent.size) { index ->
+                        val isActive = pagerState.currentPage == index
                         Box(
                             modifier = Modifier
-                                .size(if (pagerState.currentPage == index) 12.dp else 8.dp)
-                                .clip(CircleShape)
+                                .width(if (isActive) 28.dp else 8.dp)
+                                .height(6.dp)
+                                .clip(RoundedCornerShape(3.dp))
                                 .background(
-                                    if (pagerState.currentPage == index) GoldAccent
-                                    else TextMuted.copy(alpha = 0.4f),
+                                    if (isActive) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
                                 ),
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(28.dp))
 
                 if (pagerState.currentPage == onboardingPagesContent.size - 1) {
                     Button(
                         onClick = onOnboardingComplete,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(52.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = GoldAccent),
+                            .height(54.dp),
+                        shape = RoundedCornerShape(50),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                        ),
                     ) {
                         Text(
                             text = stringResource(R.string.start_button_title),
-                            color = DarkNavyBg,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
+                            letterSpacing = 1.sp,
                         )
                     }
                 } else {
@@ -160,23 +168,26 @@ private fun OnboardingScreenContent(
                         TextButton(onClick = onOnboardingComplete) {
                             Text(
                                 text = stringResource(R.string.skip_button_title),
-                                color = TextMuted,
-                                fontSize = 16.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 15.sp,
                             )
                         }
-                        Button(
+                        FilledTonalButton(
                             onClick = {
                                 coroutineScope.launch {
                                     pagerState.animateScrollToPage(pagerState.currentPage + 1)
                                 }
                             },
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = NavyPrimary),
+                            shape = RoundedCornerShape(50),
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            ),
                         ) {
                             Text(
                                 text = stringResource(R.string.next_button_title),
-                                color = TextWhite,
                                 fontWeight = FontWeight.SemiBold,
+                                letterSpacing = 0.5.sp,
                             )
                         }
                     }
@@ -200,25 +211,27 @@ private fun OnboardingPage(content: OnboardingContent) {
             contentDescription = null,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(280.dp)
-                .clip(RoundedCornerShape(12.dp)),
+                .height(260.dp)
+                .clip(RoundedCornerShape(24.dp)),
             contentScale = ContentScale.Crop,
         )
-        Spacer(modifier = Modifier.height(40.dp))
+        Spacer(modifier = Modifier.height(36.dp))
         Text(
             text = stringResource(content.titleRes),
-            color = TextLight,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onBackground,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.ExtraBold,
+            textAlign = TextAlign.Start,
+            modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(14.dp))
         Text(
             text = stringResource(content.descriptionRes),
-            color = TextMuted,
-            fontSize = 16.sp,
-            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 15.sp,
+            textAlign = TextAlign.Start,
             lineHeight = 24.sp,
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

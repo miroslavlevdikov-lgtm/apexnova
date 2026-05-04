@@ -25,6 +25,8 @@ private val DarkColorScheme = darkColorScheme(
     surfaceVariant = DarkSurface,
     onSurfaceVariant = TextMuted,
     outline = NavyDivider,
+    primaryContainer = TealContainer,
+    onPrimaryContainer = OnTealContainer,
     surfaceContainer = DarkSurface,
     surfaceContainerHigh = NavyDivider,
 )
@@ -43,12 +45,14 @@ private val LightColorScheme = lightColorScheme(
     surfaceVariant = LightSurfaceColor,
     onSurfaceVariant = TextMutedLight,
     outline = DividerLight,
+    primaryContainer = LightTealContainer,
+    onPrimaryContainer = OnLightTealContainer,
     surfaceContainer = LightSurfaceColor,
     surfaceContainerHigh = DividerLight,
 )
 
 @Composable
-fun OrionTecTheme(
+fun ApexNovaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
@@ -72,8 +76,14 @@ fun OrionTecTheme(
 }
 
 @Composable
+fun OrionTecTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit
+) = ApexNovaTheme(darkTheme = darkTheme, content = content)
+
+@Composable
 fun ServiceAPNVTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     @Suppress("UNUSED_PARAMETER") dynamicColor: Boolean = false,
     content: @Composable () -> Unit
-) = OrionTecTheme(darkTheme = darkTheme, content = content)
+) = ApexNovaTheme(darkTheme = darkTheme, content = content)
